@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orbitfolio — Spatial Portfolio Risk Explorer</title>
+    <meta
+      name="description"
+      content="A WebXR-ready 3D portfolio explorer that maps holdings as orbiting bodies sized by weight and colored by risk and return."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="3D orbit view of a sample portfolio"></canvas>
+
+      <section class="panel panel--title">
+        <p class="eyebrow">PICO Space Program · started project</p>
+        <h1>Orbitfolio</h1>
+        <p>
+          Holdings as orbiting bodies: size is portfolio weight, orbit is asset
+          class, and color shows risk or daily return. Sample data only — not
+          investment advice.
+        </p>
+        <div class="controls" role="group" aria-label="Color mode">
+          <button id="mode-risk" class="is-active" type="button">Color: risk</button>
+          <button id="mode-return" type="button">Color: return</button>
+          <button id="toggle-motion" type="button">Pause orbits</button>
+        </div>
+        <p id="xr-status" class="muted">Checking WebXR support…</p>
+      </section>
+
+      <aside class="panel panel--detail" aria-live="polite">
+        <p class="eyebrow">Selected holding</p>
+        <h2 id="detail-name">Click a body</h2>
+        <dl>
+          <div><dt>Asset class</dt><dd id="detail-class">—</dd></div>
+          <div><dt>Weight</dt><dd id="detail-weight">—</dd></div>
+          <div><dt>Risk score</dt><dd id="detail-risk">—</dd></div>
+          <div><dt>Day return</dt><dd id="detail-return">—</dd></div>
+        </dl>
+        <p class="muted">
+          Drag to look around. Scroll to zoom. In a WebXR headset, use the
+          Enter VR button when it appears.
+        </p>
+      </aside>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
